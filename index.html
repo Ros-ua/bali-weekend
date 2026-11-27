@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bali Weekend — 27–29 ноября 2026</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f242d;
+      --border: #2a303c;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      padding: 20px 0 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0 12px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #ffedd5;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 20px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .count-badge {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .cards {
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .date-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffedd5;
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .area-pill {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      line-height: 1.3;
+    }
+
+    .venue {
+      font-size: 14px;
+      color: #d1d5db;
+      font-weight: 500;
+    }
+
+    .desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-note {
+      font-size: 12px;
+      color: var(--warn);
+      background: var(--warn-soft);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+    }
+
+    .backup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .backup-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .backup-card h4 {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .backup-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .disclaimer {
+      margin-top: 24px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Bali · Выходные</div>
+      <h1>Афиша: 27–29 ноября 2026</h1>
+      <p class="subtitle">
+        Мероприятия в клубах и бич-клабах Бали + запасные идеи на случай смены планов.
+      </p>
+    </header>
+
+    <div class="filters" id="dayFilters" aria-label="Фильтр по дням">
+      <button class="chip active" data-day="all">Все дни</button>
+      <button class="chip" data-day="fri">Пт, 27 ноя</button>
+      <button class="chip" data-day="sat">Сб, 28 ноя</button>
+      <button class="chip" data-day="sun">Вс, 29 ноя</button>
+    </div>
+
+    <div class="filters" id="areaFilters" aria-label="Фильтр по районам">
+      <button class="chip active" data-area="all">Все районы</button>
+      <button class="chip" data-area="Uluwatu">Uluwatu</button>
+      <button class="chip" data-area="Canggu">Canggu</button>
+      <button class="chip" data-area="Seminyak">Seminyak</button>
+    </div>
+
+    <div class="section-title">
+      <span>Мероприятия</span>
+      <span class="count-badge" id="eventsCount"></span>
+    </div>
+
+    <div class="cards" id="eventsList"></div>
+
+    <div class="section-title">
+      <span>Запасные варианты</span>
+    </div>
+
+    <div class="backup-grid">
+      <div class="backup-card">
+        <h4>🎾 Падел</h4>
+        <p>Корты в Чангу и Улувату; удобно бронировать на вечер или утро до жары.</p>
+      </div>
+      <div class="backup-card">
+        <h4>🎱 Бильярд</h4>
+        <p>Спокойный вечерний формат в барах Семиньяка и Чангу без жёсткого дресс-кода.</p>
+      </div>
+      <div class="backup-card">
+        <h4>🌊 Водопады</h4>
+        <p>Выезд в сторону Убуда / центрального Бали с утра, пока меньше людей.</p>
+      </div>
+      <div class="backup-card">
+        <h4>🏖️ Бич-клабы</h4>
+        <p>Дневной чилл у бассейна и закат без привязки к ночному лайнапу.</p>
+      </div>
+      <div class="backup-card">
+        <h4>💨 Кальянные</h4>
+        <p>Лаунж-формат для компании или неспешного разговора вечером.</p>
+      </div>
+      <div class="backup-card">
+        <h4>🔊 Техно-вечеринки</h4>
+        <p>Ночной андеграунд: проверять актуальный лайнап на Resident Advisor.</p>
+      </div>
+      <div class="backup-card">
+        <h4>🎬 Вечер с кино дома</h4>
+        <p>Доставка еды, проектор или экран и ноль пробок на байке.</p>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Примечание:</strong> точные цены билетов, депозиты на столы и время входа могут меняться —
+      они помечены как неподтверждённые. Перед выездом проверяйте детали на странице площадки или билетного оператора.
+    </div>
+  </div>
+
+  <script>
+    const EVENTS = [
+      {
+        day: "fri",
+        dateLabel: "Пт, 27 ноября 2026",
+        title: "Full Moon Party",
+        venue: "Savaya Bali",
+        area: "Uluwatu",
+        desc: "Открытая вечеринка на скалах Улувату.",
+        price: "Цена не подтверждена (уточнять на сайте)",
+        url: "https://www.savaya.com/event-calendar"
+      },
+      {
+        day: "fri",
+        dateLabel: "Пт, 27 ноября 2026",
+        title: "Joseph Capriati",
+        venue: "Zumana Bali",
+        area: "Seminyak",
+        desc: "Техно и хаус-ночь на границе Куты и Семиньяка.",
+        price: "Цена не подтверждена (билеты на RA)",
+        url: "https://ra.co/events/2583462"
+      },
+      {
+        day: "fri",
+        dateLabel: "Пт, 27 ноября 2026",
+        title: "Blacklist",
+        venue: "Atlas Beach Fest / Super Club",
+        area: "Canggu",
+        desc: "Крупная пятничная вечеринка в комплексе Atlas (Берава).",
+        price: "Цена не подтверждена (уточнять на сайте)",
+        url: "https://atlasbeachfest.com/super-club/event"
+      },
+      {
+        day: "fri",
+        dateLabel: "Пт, 27 ноября 2026",
+        title: "Klymax Nights: Cloud of Kouros, Slip D, Unknown Pete",
+        venue: "Klymax Discotheque (Desa Potato Head)",
+        area: "Seminyak",
+        desc: "Ночной сет в подземном клубе Potato Head.",
+        price: "Цена не подтверждена (уточнять на сайте / RA)",
+        url: "https://seminyak.potatohead.co/experiences"
+      },
+      {
+        day: "fri",
+        dateLabel: "Пт, 27 ноября 2026",
+        title: "Ellia Jaya [UK]",
+        venue: "The Back Room",
+        area: "Canggu",
+        desc: "90s house и грувовые басы (Impulse & Lunch Collective).",
+        price: "Цена не подтверждена (билеты на RA)",
+        url: "https://ra.co/events/id/bali"
+      },
+      {
+        day: "fri",
+        dateLabel: "Пт, 27 ноября 2026",
+        title: "White Sunset Party",
+        venue: "El Kabron Bali",
+        area: "Uluwatu",
+        desc: "Закатная вечеринка на утёсе с переходом в диджей-сеты.",
+        price: "Цена не подтверждена (уточнять на сайте)",
+        url: "https://elkabron.com/events"
+      },
+      {
+        day: "sat",
+        dateLabel: "Сб, 28 ноября 2026",
+        title: "Tropical Temptation 5th Anniversary × PNNY",
+        venue: "Tropical Temptation Beach Club",
+        area: "Uluwatu",
+        desc: "5-летие бич-клаба на Меласти совместно с коллективом PNNY.",
+        price: "Цена не подтверждена (Megatix)",
+        url: "https://megatix.co.id/events/tropical-temptation-5th-anniversary-x-pnny"
+      },
+      {
+        day: "sat",
+        dateLabel: "Сб, 28 ноября 2026",
+        title: "DJ Habibeats",
+        venue: "Savaya Bali",
+        area: "Uluwatu",
+        desc: "Субботний сет в Savaya на утёсах Улувату.",
+        price: "Цена не подтверждена (RA / Megatix)",
+        url: "https://www.savaya.com/event-calendar"
+      },
+      {
+        day: "sat",
+        dateLabel: "Сб, 28 ноября 2026",
+        title: "RITUAL 'The Sunset Mansion' feat. Michael Mayer",
+        venue: "Sunset Beach Bali",
+        area: "Seminyak",
+        desc: "Мелодик-хаус с заката до полуночи.",
+        price: "Цена не подтверждена (билеты на RA)",
+        url: "https://ra.co/events/id/bali?startDate=2026-11-28"
+      },
+      {
+        day: "sat",
+        dateLabel: "Сб, 28 ноября 2026",
+        title: "Off The Record (Day Party)",
+        venue: "Ulu Cliffhouse",
+        area: "Uluwatu",
+        desc: "Дневной формат и хаус на закате (Thombac, Colas).",
+        price: "Цена не подтверждена (Megatix)",
+        url: "https://megatix.co.id/events/off-the-record-ulus-saturday-brunch-day-party"
+      },
+      {
+        day: "sat",
+        dateLabel: "Сб, 28 ноября 2026",
+        title: "Cosmic Table at Dome",
+        venue: "Desa Potato Head",
+        area: "Seminyak",
+        desc: "Ужин и живая электронно-джазовая импровизация.",
+        price: "Цена не подтверждена (уточнять на сайте)",
+        url: "https://seminyak.potatohead.co/experiences"
+      },
+      {
+        day: "sat",
+        dateLabel: "Сб, 28 ноября 2026",
+        title: "Revive",
+        venue: "Atlas Super Club",
+        area: "Canggu",
+        desc: "Ночная субботняя программа в Atlas.",
+        price: "Цена не подтверждена (уточнять на сайте)",
+        url: "https://atlasbeachfest.com/super-club/event"
+      },
+      {
+        day: "sun",
+        dateLabel: "Вс, 29 ноября 2026",
+        title: "Joseph Capriati",
+        venue: "Savaya Bali",
+        area: "Uluwatu",
+        desc: "Воскресная дневная и закатная сессия в Savaya.",
+        price: "Цена не подтверждена (RA / сайт)",
+        url: "https://www.savaya.com/event-calendar"
+      },
+      {
+        day: "sun",
+        dateLabel: "Вс, 29 ноября 2026",
+        title: "Schoolies Pool Party",
+        venue: "Mrs Sippy Bali",
+        area: "Seminyak",
+        desc: "Дневная вечеринка у бассейна.",
+        price: "Цена не подтверждена (RA / Megatix)",
+        url: "https://ra.co/events/id/bali"
+      },
+      {
+        day: "sun",
+        dateLabel: "Вс, 29 ноября 2026",
+        title: "Fight Society Uluwatu",
+        venue: "Rolling Fork (Padang Padang)",
+        area: "Uluwatu",
+        desc: "Бои на ринге и диджей-сеты.",
+        price: "Цена не подтверждена (Megatix)",
+        url: "https://megatix.co.id/"
+      },
+      {
+        day: "sun",
+        dateLabel: "Вс, 29 ноября 2026",
+        title: "Celebrate Sundays",
+        venue: "Sundays Beach Club",
+        area: "Uluwatu",
+        desc: "Пляжный день, костры на песке и спокойная музыка.",
+        price: "Цена не подтверждена (уточнять на сайте)",
+        url: "https://www.sundaysbeachclub.com/events-and-promotions/"
+      },
+      {
+        day: "sun",
+        dateLabel: "Вс, 29 ноября 2026",
+        title: "La Brisa Sunday Market",
+        venue: "La Brisa Bali",
+        area: "Canggu",
+        desc: "Воскресный маркет у океана и закатный формат.",
+        price: "Вход уточнять на месте",
+        url: "https://www.labrisa-bali.com/"
+      }
+    ];
+
+    let activeDay = "all";
+    let activeArea = "all";
+
+    const listEl = document.getElementById("eventsList");
+    const countEl = document.getElementById("eventsCount");
+
+    function render() {
+      const filtered = EVENTS.filter((ev) => {
+        const dayOk = activeDay === "all" || ev.day === activeDay;
+        const areaOk = activeArea === "all" || ev.area === activeArea;
+        return dayOk && areaOk;
+      });
+
+      countEl.textContent = `${filtered.length} событий`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card"><p class="desc">По выбранным фильтрам событий нет. Попробуйте сбросить день или район.</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(
+          (ev) => `
+        <article class="card">
+          <div class="card-top">
+            <span class="date-pill">${ev.dateLabel}</span>
+            <span class="area-pill">${ev.area}</span>
+          </div>
+          <div>
+            <h3>${ev.title}</h3>
+            <div class="venue">${ev.venue}</div>
+          </div>
+          <p class="desc">${ev.desc}</p>
+          <div class="meta-row">
+            <span class="price-note">${ev.price}</span>
+            <a class="source-link" href="${ev.url}" target="_blank" rel="noopener noreferrer">Источник ↗</a>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+    }
+
+    document.getElementById("dayFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-day]");
+      if (!btn) return;
+      activeDay = btn.dataset.day;
+      document.querySelectorAll("#dayFilters .chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    });
+
+    document.getElementById("areaFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-area]");
+      if (!btn) return;
+      activeArea = btn.dataset.area;
+      document.querySelectorAll("#areaFilters .chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
